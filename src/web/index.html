@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0d10">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="通过 Cloudflare Access 安全控制本地 Codex 会话">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <title>CodeRelay</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button id="drawer-toggle" class="icon-button" type="button" aria-label="打开会话列表" aria-expanded="false">☰</button>
+        <div class="brand-block">
+          <span class="brand-mark" aria-hidden="true">CR</span>
+          <div>
+            <h1>CodeRelay</h1>
+            <p id="workspace-label">正在连接本地工作区…</p>
+          </div>
+        </div>
+        <div id="connection-status" class="status-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>连接中</span>
+        </div>
+      </header>
+
+      <aside id="session-drawer" class="session-drawer" aria-label="会话与预览">
+        <div class="drawer-heading">
+          <div>
+            <span class="eyebrow">LOCAL AGENT</span>
+            <h2>会话</h2>
+          </div>
+          <button id="drawer-close" class="icon-button compact" type="button" aria-label="关闭会话列表">×</button>
+        </div>
+        <button id="new-thread" class="primary-button full-width" type="button">＋ 新建会话</button>
+        <label class="search-field" for="thread-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="thread-search" type="search" autocomplete="off" placeholder="搜索历史会话">
+        </label>
+        <nav aria-label="Codex 会话">
+          <ol id="thread-list" class="thread-list"></ol>
+        </nav>
+        <section class="preview-section" aria-labelledby="preview-title">
+          <div class="section-heading">
+            <h3 id="preview-title">开发预览</h3>
+            <span id="preview-count" class="count-badge">0</span>
+          </div>
+          <ul id="preview-list" class="preview-list"></ul>
+        </section>
+        <footer class="security-summary">
+          <span aria-hidden="true">◈</span>
+          <p><strong>workspace-write</strong><br>命令与文件变更需要逐次审批</p>
+        </footer>
+      </aside>
+      <button id="drawer-scrim" class="drawer-scrim" type="button" aria-label="关闭会话列表"></button>
+
+      <main class="conversation-pane">
+        <header class="conversation-header">
+          <div>
+            <span id="thread-kicker" class="eyebrow">READY</span>
+            <h2 id="thread-title">新会话</h2>
+          </div>
+          <button id="refresh-thread" class="icon-button compact" type="button" aria-label="刷新当前会话">↻</button>
+        </header>
+
+        <section id="approval-region" class="approval-region" aria-label="待处理审批"></section>
+        <section id="timeline" class="timeline" aria-live="polite" aria-busy="true">
+          <div id="empty-state" class="empty-state">
+            <span class="empty-glyph" aria-hidden="true">⌁</span>
+            <h2>从手机继续本地 Codex</h2>
+            <p>发送任务、引用项目文件、附加图片，并在这里审核命令、计划和代码变更。</p>
+          </div>
+        </section>
+
+        <form id="composer" class="composer">
+          <div id="attachment-tray" class="attachment-tray" aria-live="polite"></div>
+          <label class="sr-only" for="prompt-input">给 Codex 的消息</label>
+          <textarea id="prompt-input" rows="1" maxlength="100000" placeholder="给 Codex 发消息…" required></textarea>
+          <div class="composer-actions">
+            <div class="tool-actions">
+              <button id="mention-file" class="icon-button compact" type="button" aria-label="引用工作区文件">＠</button>
+              <button id="attach-image" class="icon-button compact" type="button" aria-label="附加图片">▧</button>
+              <input id="image-input" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+            </div>
+            <div class="run-actions">
+              <button id="interrupt-turn" class="danger-button" type="button" hidden>停止</button>
+              <button id="steer-turn" class="secondary-button" type="button" hidden>补充指令</button>
+              <button id="send-prompt" class="primary-button" type="submit">发送</button>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <dialog id="file-dialog" class="file-dialog">
+      <form method="dialog" class="dialog-card">
+        <div class="drawer-heading">
+          <div><span class="eyebrow">WORKSPACE</span><h2>引用文件</h2></div>
+          <button class="icon-button compact" value="cancel" aria-label="关闭文件选择">×</button>
+        </div>
+        <label class="search-field" for="file-search"><span aria-hidden="true">⌕</span><input id="file-search" type="search" autocomplete="off" placeholder="输入文件名或路径"></label>
+        <ul id="file-results" class="file-results"></ul>
+      </form>
+    </dialog>
+    <div id="toast-region" class="toast-region" aria-live="assertive"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

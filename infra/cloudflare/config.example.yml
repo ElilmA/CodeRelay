@@ -1,0 +1,26 @@
+# Copy this file to your Cloudflare configuration directory and replace placeholders.
+# All hostnames intentionally point to CodeRelay. The Gateway verifies Access JWTs,
+# parses p<port> from preview hostnames, and proxies only explicitly allowlisted ports.
+tunnel: 00000000-0000-0000-0000-000000000000
+credentials-file: C:/Users/YOUR_WINDOWS_USER/.cloudflared/00000000-0000-0000-0000-000000000000.json
+
+ingress:
+  - hostname: coderelay.example.com
+    service: http://127.0.0.1:8787
+
+  - hostname: p3000.example.com
+    service: http://127.0.0.1:8787
+
+  - hostname: p4173.example.com
+    service: http://127.0.0.1:8787
+
+  - hostname: p5173.example.com
+    service: http://127.0.0.1:8787
+
+  - hostname: p8000.example.com
+    service: http://127.0.0.1:8787
+
+  - hostname: p8788.example.com
+    service: http://127.0.0.1:8787
+
+  - service: http_status:404
